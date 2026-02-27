@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick Enquiry</title>
+
+<style>
+
+/* PAGE BACKGROUND */
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:url("project hero.png") center/cover no-repeat;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* OVERLAY */
+.overlay{
+    background:rgba(0,0,0,0.6);
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+}
+
+/* BOX */
+.enquiry-box{
+    width:900px;
+    background:#fff;
+    display:flex;
+    border-radius:15px;
+    overflow:hidden;
+    position:relative;
+    z-index:2;
+}
+
+/* LEFT SIDE */
+.enquiry-left{
+    width:40%;
+    background:#f3e3b0;
+    padding:40px 30px;
+    text-align:center;
+}
+
+.enquiry-left h2{
+    font-size:24px;
+}
+
+.enquiry-left span{
+    color:#f4b000;
+}
+
+.enquiry-left p{
+    font-size:14px;
+    line-height:1.6;
+    margin:15px 0 20px;
+}
+
+.enquiry-left img{
+    width:100%;
+    max-width:220px;
+}
+/* close btn */
+.close-btn{
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-size:24px;
+    text-decoration:none;
+    color:#000;
+    font-weight:bold;
+}
+
+.close-btn:hover{
+    color:#f4b000;
+}
+
+/* RIGHT SIDE */
+.enquiry-right{
+    width:60%;
+    padding:40px;
+}
+
+.enquiry-right h2 span{
+    color:#f4b000;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+}
+
+label{
+    font-size:14px;
+    margin-bottom:5px;
+}
+
+input, select, textarea{
+    margin-bottom:15px;
+    padding:10px;
+    border:1px solid #f4b000;
+    border-radius:6px;
+}
+
+textarea{
+    resize:none;
+    height:90px;
+}
+
+button{
+    background:#f4b000;
+    border:none;
+    padding:12px;
+    border-radius:6px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e0a800;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .enquiry-box{
+        flex-direction:column;
+        width:90%;
+    }
+    .enquiry-left,
+    .enquiry-right{
+        width:100%;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="enquiry-box">
+
+    <div class="enquiry-left">
+        <h2>Do you have a <span>Questions?</span></h2>
+        <p>
+            Serving the greater Seattle area beyond. For more information on our services, or to inquire about a future project, give us a call!
+        </p>
+        <img src="enquiry left image.png">
+    </div>
+<a href="index.html" class="close-btn">&times;</a>
+    <div class="enquiry-right">
+        <h2>Quick <span>Enquiry</span></h2>
+
+        <form>
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter Your Name">
+
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter Your Email">
+
+            <label>Phone Number</label>
+            <input type="text" placeholder="Enter Phone Number">
+
+            <label>Select Services</label>
+            <select>
+                <option>Services</option>
+                <option>Construction</option>
+                <option>Interior</option>
+                <option>Renovation</option>
+            </select>
+
+            <label>Your Message</label>
+            <textarea placeholder="Your Message"></textarea>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

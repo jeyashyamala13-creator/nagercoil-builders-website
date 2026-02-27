@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nagercoil Builders</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+padding-top:90px;
+overflow-x:hidden;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+width:100%;
+background:#07124A;
+padding:18px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:fixed;
+top:0;
+left:0;
+z-index:1000;
+}
+
+.logo img{
+width:130px;
+}
+
+/* NAV LINKS */
+.nav-links{
+display:flex;
+gap:40px;
+align-items:center;
+transition:0.3s ease;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+font-size:16px;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:#FFC107;
+}
+
+.enquiry-btn{
+background:#FFC107;
+color:#07124A;
+padding:10px 20px;
+border-radius:6px;
+font-weight:500;
+}
+
+/* HAMBURGER */
+.menu-toggle{
+display:none;
+flex-direction:column;
+gap:6px;
+cursor:pointer;
+}
+
+.menu-toggle span{
+width:28px;
+height:3px;
+background:white;
+transition:0.3s;
+}
+
+.menu-toggle.active span:nth-child(1){
+transform:rotate(45deg) translate(5px,5px);
+}
+.menu-toggle.active span:nth-child(2){
+opacity:0;
+}
+.menu-toggle.active span:nth-child(3){
+transform:rotate(-45deg) translate(6px,-6px);
+}
+
+/* ================= HERO IMAGE ================= */
+
+.hero{
+width:100%;
+height:100vh;
+}
+
+.hero img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+
+/* SECTION BACKGROUND */
+.consulting-section{
+background:#e7e2cc;   /* same cream tone */
+padding:100px 10%;
+}
+
+/* CONTAINER */
+.consulting-container{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:80px;
+}
+
+/* LEFT CONTENT */
+.consulting-content{
+max-width:600px;
+}
+
+.consulting-content h2{
+font-family:'Playfair Display',serif;
+font-size:40px;
+margin-bottom:30px;
+}
+
+.consulting-content p{
+font-size:18px;
+line-height:1.9;
+color:#333;
+}
+
+.consulting-content h2 span{
+    color:#f4b400;}
+
+/* RIGHT IMAGE */
+.consulting-image img{
+width:500px;
+max-width:100%;
+display:block;
+}
+
+
+/* ================= FOOTER ================= */
+
+.footer{
+background:#07124A;
+color:white;
+padding:70px 8%;
+}
+
+.footer-container{
+display:grid;
+grid-template-columns:1.2fr 1fr 1.3fr;
+gap:60px;
+}
+
+.footer-logo{
+width:180px;
+margin-bottom:20px;
+}
+
+.footer p{
+line-height:1.8;
+font-size:16px;
+margin-bottom:20px;
+}
+
+.social-icons a{
+display:inline-flex;
+justify-content:center;
+align-items:center;
+width:40px;
+height:40px;
+margin-right:10px;
+border-radius:8px;
+font-size:18px;
+color:white;
+transition:0.3s;
+}
+
+.social-icons a:nth-child(1){background:#E1306C;}
+.social-icons a:nth-child(2){background:#FF0000;}
+.social-icons a:nth-child(3){background:#1877F2;}
+
+.social-icons a:hover{
+transform:translateY(-5px);
+}
+
+.footer h3{
+font-family:'Playfair Display',serif;
+color:#FFC107;
+font-size:22px;
+margin-bottom:20px;
+}
+
+.footer ul{
+list-style:none;
+}
+
+.footer ul li{
+margin-bottom:15px;
+}
+
+.footer ul li a{
+text-decoration:none;
+color:white;
+transition:0.3s;
+}
+
+.footer ul li a:hover{
+color:#FFC107;
+}
+
+.contact-item{
+display:flex;
+gap:15px;
+margin-bottom:18px;
+}
+
+.icon-circle{
+min-width:38px;
+height:38px;
+background:#FFC107;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#07124A;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:992px){
+
+.hero{
+height:80vh;
+}
+
+.consulting-container{
+flex-direction:column;
+text-align:center;
+gap:50px;
+}
+
+.consulting-content{
+max-width:100%;
+}
+
+.consulting-image img{
+width:400px;
+}
+
+.footer-container{
+grid-template-columns:1fr 1fr;
+}
+}
+
+@media(max-width:768px){
+
+.menu-toggle{
+display:flex;
+}
+
+.nav-links{
+position:absolute;
+top:90px;
+left:0;
+width:100%;
+background:#07124A;
+flex-direction:column;
+align-items:center;
+gap:20px;
+padding:20px 0;
+display:none;
+}
+
+.nav-links.active{
+display:flex;
+}
+
+.hero{
+height:70vh;
+}
+
+.consulting-section{
+padding:70px 6%;
+}
+
+.consulting-content h2{
+font-size:28px;
+}
+
+.consulting-content p{
+font-size:15px;
+}
+
+.consulting-image img{
+width:300px;
+}
+
+.footer-container{
+grid-template-columns:1fr;
+text-align:center;
+}
+
+.contact-item{
+justify-content:center;
+}
+
+.demo-section h1{
+font-size:26px;
+}
+}
+
+@media(max-width:480px){
+
+.hero{
+height:60vh;
+}
+
+.nav-links{
+gap:15px;
+font-size:14px;
+}
+
+.footer-container{
+grid-template-columns:1fr;
+text-align:center;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+<div class="logo">
+<a href="#">
+<img src="logo.jpg" alt="logo">
+</a>
+</div>
+
+<div class="menu-toggle" id="menuToggle">
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+<div class="nav-links" id="navLinks">
+<a href="About us.html">About Us</a>
+<a href="service.html">Services</a>
+<a href="plan & pricing.html">Plan & Pricing</a>
+<a href="projects.html">Projects</a>
+<a href="enquiry.html" class="enquiry-btn">Enquiry</a>
+</div>
+
+</nav>
+
+<!-- HERO IMAGE -->
+<section class="hero">
+<img src="plan&design hero.png" alt="Hero Image">
+</section>
+
+<section class="consulting-section">
+
+<div class="consulting-container">
+
+<!-- LEFT TEXT -->
+<div class="consulting-content">
+<h2>Plan <span>and</span> Design</h2>
+<p>
+Our expert team specializes in creating innovative and functional designs tailored to your needs. We provide detailed planning, architectural design, and 3D modeling to bring your vision to life. With a focus on efficiency, aesthetics, and sustainability, we ensure a seamless transition from concept to construction.
+</p>
+</div>
+
+<!-- RIGHT IMAGE -->
+<div class="consulting-image">
+<img src="plan & design 2.png" alt="Consulting Illustration">
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+<div class="footer-container">
+
+<div>
+<img src="logo.jpg" class="footer-logo">
+<p>
+Nagercoil Builders offering a range of services from residential and commercial building to interior design and renovation.
+</p>
+<div class="social-icons">
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-youtube"></i></a>
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+</div>
+</div>
+
+<div>
+<h3>Categories</h3>
+<ul>
+<li><a href="#">About Us</a></li>
+<li><a href="#">Services</a></li>
+<li><a href="#">Plans and Pricing</a></li>
+<li><a href="#">Projects</a></li>
+</ul>
+</div>
+
+<div>
+<h3>Contact Us</h3>
+
+<div class="contact-item">
+<div class="icon-circle"><i class="fas fa-phone"></i></div>
+<span>+91 9597751076, 9443102048</span>
+</div>
+
+<div class="contact-item">
+<div class="icon-circle"><i class="fas fa-envelope"></i></div>
+<span>nagercoilbuilders2@gmail.com</span>
+</div>
+
+<div class="contact-item">
+<div class="icon-circle"><i class="fas fa-globe"></i></div>
+<span>www.nagercoilbuilders.com</span>
+</div>
+
+<div class="contact-item">
+<div class="icon-circle"><i class="fas fa-location-arrow"></i></div>
+<span>4/26A Adaikalapattinam, Pavoorchatram.</span>
+</div>
+
+</div>
+
+</div>
+
+</footer>
+
+<script>
+const toggle = document.getElementById("menuToggle");
+const nav = document.getElementById("navLinks");
+
+toggle.addEventListener("click", () => {
+nav.classList.toggle("active");
+toggle.classList.toggle("active");
+});
+
+document.querySelectorAll("#navLinks a").forEach(link=>{
+link.addEventListener("click",()=>{
+nav.classList.remove("active");
+toggle.classList.remove("active");
+});
+});
+</script>
+
+</body>
+</html>

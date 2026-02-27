@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nagercoil Builders - service</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    padding-top:90px; /* navbar overlap fix */
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    width:100%;
+    background:#07124A;
+    padding:18px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+}
+
+.logo img{
+    width:130px;
+}
+
+.nav-links{
+    display:flex;
+    gap:40px;
+    align-items:center;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#FFC107;
+}
+
+.enquiry-btn{
+    background:#FFC107;
+    color:#07124A;
+    padding:10px 20px;
+    border-radius:6px;
+    font-weight:500;
+}
+
+
+/* HAMBURGER */
+.menu-toggle{
+display:none;
+flex-direction:column;
+gap:6px;
+cursor:pointer;
+}
+
+.menu-toggle span{
+width:28px;
+height:3px;
+background:white;
+transition:0.3s;
+}
+
+.menu-toggle.active span:nth-child(1){
+transform:rotate(45deg) translate(5px,5px);
+}
+.menu-toggle.active span:nth-child(2){
+opacity:0;
+}
+.menu-toggle.active span:nth-child(3){
+transform:rotate(-45deg) translate(6px,-6px);
+}
+
+
+/* HERO SECTION */
+.hero{
+  width:100%;
+  height:85vh;
+  overflow:hidden;
+}
+
+.hero img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* ===== SERVICES SECTION ===== */
+
+.services-section{
+    /* background:#e9e9e9; */
+    padding:30px 10%;
+    text-align:center;
+    padding-bottom: 20px;
+}
+
+.services-section h2{
+    font-family:'Playfair Display',serif;
+    font-size:30px;
+    margin-bottom:25px;
+}
+
+.services-section h2 span{
+    color:#f4b400;
+}
+
+.services-section p{
+    max-width:900px;
+    margin:auto;
+    font-size:14px;
+    line-height:1.8;
+    color:#333;
+}
+
+/* MAIN CONTAINER */
+
+.services-wrapper{
+    max-width:1200px;   /* control total width */
+    margin:auto;        /* center horizontally */
+    display:flex;
+    flex-direction:column;
+    gap:50px;
+    padding-bottom: 30px;
+}
+
+/* EACH ROW */
+
+.service-row{
+    display:grid;
+    grid-template-columns: 2fr 1fr;  /* default big small */
+    gap:40px;
+}
+
+/* REVERSE ROW */
+
+.service-row.reverse{
+    grid-template-columns: 1fr 2fr;  /* small big */
+}
+
+/* CARD */
+
+.service-card{
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+    height:300px;
+    cursor:pointer;
+}
+
+/* IMAGE */
+
+.service-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:0.4s ease;
+}
+
+/* ZOOM EFFECT */
+
+.service-card:hover img{
+    transform:scale(1.08);
+}
+
+/* BUTTON */
+
+.service-btn{
+    position:absolute;
+    bottom:20px;
+    left:20px;
+    background:#0a1a6a;
+    color:white;
+    padding:10px 22px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:500;
+    text-decoration: none;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+    background:#07124A;
+    color:white;
+    padding:70px 8%;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns: 1.2fr 1fr 1.3fr;
+    gap:60px;
+}
+
+/* Logo */
+
+.footer-logo{
+    width:180px;
+    margin-bottom:20px;
+}
+
+.footer p{
+    line-height:1.8;
+    font-size:16px;
+    margin-bottom:20px;
+}
+
+/* Social */
+
+.social-icons a{
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    width:40px;
+    height:40px;
+    margin-right:10px;
+    border-radius:8px;
+    font-size:18px;
+    color:white;
+    transition:0.3s;
+}
+
+.social-icons a:nth-child(1){ background:#E1306C; }
+.social-icons a:nth-child(2){ background:#FF0000; }
+.social-icons a:nth-child(3){ background:#1877F2; }
+
+.social-icons a:hover{
+    transform:translateY(-5px);
+}
+
+/* Headings */
+
+.footer h3{
+    font-family:'Playfair Display',serif;
+    color:#FFC107;
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+/* Categories */
+
+.footer ul{
+    list-style:none;
+}
+
+.footer ul li{
+    margin-bottom:15px;
+}
+
+.footer ul li a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+}
+
+.footer ul li a:hover{
+    color:#FFC107;
+}
+
+/* Contact */
+
+.contact-item{
+    display:flex;
+    align-items:flex-start;
+    gap:15px;
+    margin-bottom:18px;
+}
+
+.icon-circle{
+    min-width:38px;
+    height:38px;
+    background:#FFC107;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#07124A;
+    font-size:16px;
+}
+
+
+/* RESPONSIVE */
+@media (max-width:992px){
+
+  .nav-links{
+    gap:20px;
+  }
+
+  .nav-links a{
+    font-size:16px;
+  }
+
+  .hero{
+    height:70vh;
+  }
+}
+
+@media(max-width:768px){
+
+.menu-toggle{
+display:flex;
+}
+
+.nav-links{
+position:absolute;
+top:90px;
+left:0;
+width:100%;
+background:#07124A;
+flex-direction:column;
+align-items:center;
+gap:20px;
+padding:20px 0;
+display:none;
+}
+
+.nav-links.active{
+display:flex;
+}
+
+
+  .hero{
+    height:60vh;
+  }
+
+  
+.footer-container{
+grid-template-columns:1fr;
+text-align:center;
+}
+
+.contact-item{
+justify-content:center;
+}
+}
+
+@media (max-width:576px){
+
+  .hero{
+    height:50vh;
+  }
+
+  .nav-links{
+    gap:15px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">
+        <a href="index.html">
+            <img src="logo.jpg" alt="logo">
+        </a>
+    </div>
+
+    <div class="menu-toggle" id="menuToggle">
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+     <div class="nav-links" id="navLinks">
+        <a href="About us.html">About Us</a>
+        <a href="service.html">Services</a>
+        <a href="plan & pricing.html">Plan & Pricing</a>
+        <a href="projects.html">Projects</a>
+        <a href="enquiry.html" class="enquiry-btn">Enquiry</a>
+    </div>
+
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <img src="services-hero.png" alt="Hero Image">
+</section>
+
+<!-- SERVICES SECTION -->
+
+<section class="services-section">
+
+    <h2><span>Services</span> We Provide</h2>
+
+    <p>
+        We offer a comprehensive range of construction services, including residential and commercial building,
+        renovation, interior design, and project management. Our skilled team ensures high-quality craftsmanship,
+        timely delivery, and cost-effective solutions. From concept to completion, we turn your ideas into reality
+        with excellence and reliability.
+    </p>
+
+</section>
+<div class="services-wrapper">
+
+    <!-- ROW 1 (Big | Small) -->
+    <div class="service-row">
+        <div class="service-card">
+            <img src="img1.png">
+            <a href="consulting.html" class="service-btn">Consulting</a>
+        </div>
+        <div class="service-card">
+            <img src="img2.png">
+            <a href="estimate.html" class="service-btn">Estimating</a>
+        </div>
+    </div>
+
+    <!-- ROW 2 (Small | Big) -->
+    <div class="service-row reverse">
+        <div class="service-card">
+            <img src="img3.jpeg">
+            <a href="plan & design.html" class="service-btn">Plan & Design</a>
+        </div>
+        <div class="service-card">
+            <img src="img4.png">
+            <a href="construction.html" class="service-btn">Construction</a>
+        </div>
+    </div>
+
+    <!-- ROW 3 (Big | Small) -->
+    <div class="service-row">
+        <div class="service-card">
+            <img src="img5.png">
+            <a href="flooring work.html" class="service-btn">Flooring Work</a>
+        </div>
+        <div class="service-card">
+            <img src="img6.png">
+            <a href="painting work.html" class="service-btn">Painting Work</a>
+        </div>
+    </div>
+
+    <!-- ROW 4 (Small | Big) -->
+    <div class="service-row reverse">
+        <div class="service-card">
+            <img src="img7.jpeg">
+            <a href="3D elevation design.html" class="service-btn">3D Elevation design</a>
+        </div>
+        <div class="service-card">
+            <img src="img8.png">
+            <a href="electric work.html" class="service-btn">Electric Work</a>
+        </div>
+    </div>
+
+    <!-- ROW 5 (Big | Small) -->
+    <div class="service-row">
+        <div class="service-card">
+            <img src="img9.png">
+            <a href="interior work.html" class="service-btn">Interior Work</a>
+        </div>
+        <div class="service-card">
+            <img src="img10.png">
+            <a href="renovation.html" class="service-btn">Renovation</a>
+        </div>
+    </div>
+
+    <!-- ROW 6 (Small | Big) -->
+    <div class="service-row reverse">
+        <div class="service-card">
+            <img src="img11.png">
+            <a href="interior design.html" class="service-btn">Interior Design</a>
+        </div>
+        <div class="service-card">
+            <img src="img12.png">
+            <a href="carpentry work.html" class="service-btn">Carpendary Work</a>
+        </div>
+    </div>
+
+    
+</div>
+
+<!-- FOOTER SECTION -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- LEFT -->
+        <div class="footer-col">
+            <img src="logo.jpg" class="footer-logo">
+
+            <p>
+                Nagercoil Builders offering a range of services from residential and commercial building to interior design and renovation.
+            </p>
+
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+
+        <!-- MIDDLE -->
+        <div class="footer-col">
+            <h3>Categories</h3>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Plans and Pricing</a></li>
+                <li><a href="#">Projects</a></li>
+            </ul>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="footer-col">
+            <h3>Contact Us</h3>
+
+            <div class="contact-item">
+                <div class="icon-circle"><i class="fas fa-phone"></i></div>
+                <span>+91 9597751076, 9443102048</span>
+            </div>
+
+            <div class="contact-item">
+                <div class="icon-circle"><i class="fas fa-envelope"></i></div>
+                <span>nagercoilbuilders2@gmail.com</span>
+            </div>
+
+            <div class="contact-item">
+                <div class="icon-circle"><i class="fas fa-globe"></i></div>
+                <span>www.nagercoilbuilders.com</span>
+            </div>
+
+            <div class="contact-item">
+                <div class="icon-circle"><i class="fas fa-location-arrow"></i></div>
+                <span>4/26A Adaikalapattinam, Pavoorchatram.</span>
+            </div>
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script>
+const toggle = document.getElementById("menuToggle");
+const nav = document.getElementById("navLinks");
+
+toggle.addEventListener("click", () => {
+nav.classList.toggle("active");
+toggle.classList.toggle("active");
+});
+
+document.querySelectorAll("#navLinks a").forEach(link=>{
+link.addEventListener("click",()=>{
+nav.classList.remove("active");
+toggle.classList.remove("active");
+});
+});
+</script>
+
+</body>
+</html>
